@@ -1,0 +1,35 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai
+  ai:
+    dashscope:
+      api-key: sk-c859bc932b5b47ac9810f235a8d38113
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: deepseek-r1:7b
+    chat:
+      memory:
+        repository:
+          jdbc:
+            platform: mysql
+#            如果运行时还是提示没建表（initialize-schema: always 默认会自动创建表）
+            initialize-schema: always
+  datasource:
+    url: jdbc:mysql://localhost:3306/spring_ai_db?useUnicode=true&characterEncoding=UTF-8
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+# Enable actuator endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always

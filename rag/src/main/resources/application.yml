@@ -1,0 +1,48 @@
+server:
+  port: 8001
+
+spring:
+  application:
+    name: spring-rag
+  ai:
+    dashscope:
+      api-key: sk-c859bc932b5b47ac9810f235a8d38113
+      embedding:
+        options:
+          model: text-embedding-v4
+          dimensions: 768
+    vectorstore:
+      pgvector:
+        # 向量索引类型
+        index-type: HNSW
+        # 距离度量，余弦值
+        distance-type: COSINE_DISTANCE
+        # 向量维度
+        dimensions: 768
+        # 批量处理大小
+        max-document-batch-size: 9
+        # 启动时是否自动创建表
+        initialize-schema: true
+        # 创建的表名
+        table-name: vector_st
+  datasource:
+    url: jdbc:postgresql://localhost:5433/rag_test
+    username: pgvector
+    password: pgvector
+
+# Enable actuator endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
+
+minio:
+  url: http://localhost:9000 # 记得改成你自己的
+  accessKey: minioadmin # 记得改成你自己的
+  secretKey: minioadmin # 记得改成你自己的
+  bucketName: rag-test # 记得改成你自己的
+  endpoint: http://localhost:9000 # 记得改成你自己的
